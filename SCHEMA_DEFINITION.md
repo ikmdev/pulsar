@@ -382,16 +382,14 @@ message TinkarMsg {
 }
 ```
 
-## NDJSON - Newline delimited JSON
+## NDJSON - Newline Delimited JSON
 
-There is currently no standard for transporting instances of JSON text within a stream protocol, apart from [Websockets], which is unnecessarily complex for non-browser applications.
+NDJSON delivers multiple instances of JSON text through streaming protocols like TCP or UNIX Pipes, and is ideal for storing semi-structured data records line-by-line.
 
-A common use case for NDJSON is delivering multiple instances of JSON text through streaming protocols like TCP or UNIX Pipes. It can also be used to store semi-structured data.
-
-### Example
+### Example Format
+When compiling fields into the layout above, write your output raw data as exactly one serialized JSON string representation of `TinkarMsg` per text line:
 
 ```json
- {"some":"thing"}
- {"foo":17,"bar":false,"quux":true}
- {"may":{"include":"nested","objects":["and","arrays"]}}
+{"conceptChronology":{"publicId":{"uuids":["a0b1c2d3-e4f5-6789-abcd-ef0123456789"]},"conceptVersions":[{"stampChronologyPublicId":{"uuids":["12345678-90ab-cdef-1234-567890abcdef"]}}]}}
+{"semanticChronology":{"publicId":{"uuids":["f9e8d7c6-b5a4-3210-fedc-ba9876543210"]},"referencedComponentPublicId":{"uuids":["a0b1c2d3-e4f5-6789-abcd-ef0123456789"]},"patternForSemanticPublicId":{"uuids":["55555555-4444-3333-2222-111111111111"]},"semanticVersions":[{"stampChronologyPublicId":{"uuids":["12345678-90ab-cdef-1234-567890abcdef"]},"fields":[{"stringValue":"Example Clinical Note"}]}]}}
 ```
